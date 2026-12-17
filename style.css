@@ -1,0 +1,241 @@
+:root {
+  /*** Light Mode ***/
+  --bg-main: #EDEDF2;
+  --bg-soft: #F7F5FB;
+  --bg-header: #DCDEE8;
+  --bg-disable: #D8D8DE;
+
+  --txt-main: #1A1B20;
+  --txt-soft: #55565F;
+  --txt-disable: #A4A4AC;
+
+  --accent: #2553FE;
+  --accent-disable: #A8B8FF;
+
+  --red: #FF3B30;
+  --red-soft: rgba(255, 59, 48, 0.12);
+
+  --success: #2CB67D;
+  --warning: #F5A623;
+
+  --border: 1px solid rgba(182, 182, 182, 0.6);
+  --background: rgba(255, 255, 255, 0.55);
+  --blur-filter: blur(20px);
+  --box-shadow: 0 8px 32px rgba(31, 38, 135, 0.12);
+  --inset-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  --text-shadow: none;
+}
+
+[data-theme="dark"] {
+  /*** Dark Mode ***/
+  --bg-main: #121318;
+  --bg-soft: #1A1B21;
+  --bg-header: #24262E;
+  --bg-disable: #2C2E36;
+
+  --txt-main: #E3E2E9;
+  --txt-soft: #A9A9B3;
+  --txt-disable: #5C5D66;
+
+  --accent: #859FFF;
+  --accent-disable: #47517A;
+
+  --red: #FF5C52;
+  --red-soft: rgba(255, 92, 82, 0.15);
+
+  --success: #3FD69A;
+  --warning: #FFC24B;
+
+  --border: 1px solid rgba(255, 255, 255, 0.08);
+  --background: rgba(30, 32, 40, 0.55);
+  --blur-filter: blur(20px);
+  --box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --inset-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --text-shadow: none;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Samim", "Mikhak", -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-main);
+  color: var(--txt-main);
+  transition: background .3s ease, color .3s ease;
+  padding: 24px;
+}
+
+/* toggle button for testing light/dark */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: var(--border);
+  background: var(--background);
+  -webkit-backdrop-filter: var(--blur-filter);
+  backdrop-filter: var(--blur-filter);
+  box-shadow: var(--box-shadow), var(--inset-shadow);
+  color: var(--txt-main);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.otp-card {
+  width: 100%;
+  max-width: 360px;
+  border-radius: 24px;
+  border: var(--border);
+  background: var(--background);
+  -webkit-backdrop-filter: var(--blur-filter);
+  backdrop-filter: var(--blur-filter);
+  box-shadow: var(--box-shadow), var(--inset-shadow);
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-shadow: var(--text-shadow);
+}
+
+.otp-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.otp-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.otp-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--txt-main);
+}
+
+.otp-desc {
+  font-size: 13px;
+  color: var(--txt-soft);
+  text-align: center;
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+.otp-desc b {
+  color: var(--txt-main);
+  font-weight: 700;
+}
+
+.otp-inputs {
+  display: flex;
+  gap: 12px;
+  direction: ltr;
+  /* keeps digit order left-to-right even in RTL page */
+  margin-bottom: 24px;
+}
+
+.otp-inputs input {
+  width: 52px;
+  height: 58px;
+  border-radius: 14px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  font-family: inherit;
+  color: var(--txt-main);
+  background: var(--bg-soft);
+  border: var(--border);
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .15s ease;
+}
+
+.otp-inputs input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+  transform: translateY(-2px);
+}
+
+.otp-inputs input.filled {
+  border-color: var(--accent);
+}
+
+.otp-inputs input.error {
+  border-color: var(--red);
+  animation: shake .3s ease;
+}
+
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-5px);
+  }
+
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.verify-btn {
+  width: 100%;
+  padding: 15px;
+  border-radius: 14px;
+  border: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: not-allowed;
+  background: var(--accent-disable);
+  color: var(--bg-main);
+  transition: background .25s ease, color .25s ease, transform .15s ease;
+}
+
+.verify-btn.active {
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.verify-btn.active:hover {
+  transform: scale(1.02);
+}
+
+.verify-btn.active:active {
+  transform: scale(0.98);
+}
+
+.resend {
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--txt-soft);
+}
+
+.resend span {
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.timer {
+  color: var(--txt-disable);
+}

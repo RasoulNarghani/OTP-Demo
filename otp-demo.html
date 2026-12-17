@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>OTP Code</title>
+</head>
+
+<body data-theme="light">
+
+  <button class="theme-toggle" id="themeToggle">Theme 🌓</button>
+
+  <div class="otp-card">
+    <div class="otp-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round">
+        <path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z" />
+      </svg>
+    </div>
+
+    <div class="otp-title">Verify OTP Code</div>
+    <div class="otp-desc">
+      Enter the 5-disit code send to the number <b>+123***6789</b>
+    </div>
+
+    <div class="otp-inputs" id="otpInputs">
+      <input type="text" inputmode="numeric" maxlength="1" data-index="0">
+      <input type="text" inputmode="numeric" maxlength="1" data-index="1">
+      <input type="text" inputmode="numeric" maxlength="1" data-index="2">
+      <input type="text" inputmode="numeric" maxlength="1" data-index="3">
+      <input type="text" inputmode="numeric" maxlength="1" data-index="4">
+    </div>
+
+    <button class="verify-btn" id="verifyBtn" disabled>Review OTP Code</button>
+
+    <div class="resend">
+      Didn't receive the code?
+      <span id="resendLink">Resend (<span class="timer" id="timerText">00:60</span>)</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
